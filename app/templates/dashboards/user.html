@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - Rural Hub 2.0{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>Welcome back, {{ current_user.name }}!</h2>
+        <p class="text-secondary">Role: <strong>{{ current_user.role | capitalize }}</strong> | Community Member</p>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('verification.rewards') }}" class="btn btn-secondary">⭐ {{ current_user.reward_points or 0 }} Reward Pts</a>
+        <a href="{{ url_for('barter.smart_matches') }}" class="btn btn-primary">🤝 Barter Matches</a>
+    </div>
+</div>
+
+<div class="grid grid-2 mb-2">
+    <!-- Scrap Listings -->
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3>My Scrap Listings</h3>
+                <a href="{{ url_for('scrap.add') }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">+ Add Scrap</a>
+            </div>
+            
+            {% if scrap_listings %}
+                <ul style="list-style: none; padding: 0;">
+                {% for item in scrap_listings %}
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <a href="{{ url_for('scrap.details', item_id=item.id) }}" style="font-weight: 600;">{{ item.title }}</a>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Qty: {{ item.quantity }} | Category: {{ item.category }}</div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <span class="badge {% if item.status == 'active' %}badge-active{% else %}badge-closed{% endif %}">{{ item.status }}</span>
+                            <a href="{{ url_for('verification.generate_qr', tx_type='scrap', ref_id=item.id) }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);" title="Generate Verification QR">QR</a>
+                        </div>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-secondary">You haven't listed any scrap yet.</p>
+                <a href="{{ url_for('scrap.add') }}" class="btn btn-outline btn-sm mt-1" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">List Scrap Item</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Equipment Rentals -->
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3>My Agricultural Machinery</h3>
+                <a href="{{ url_for('equipment.add') }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">+ List Machinery</a>
+            </div>
+
+            {% if my_equipment %}
+                <ul style="list-style: none; padding: 0;">
+                {% for eq in my_equipment %}
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <a href="{{ url_for('equipment.details', item_id=eq.id) }}" style="font-weight: 600;">{{ eq.name }}</a>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Rate: ₹{{ eq.rental_rate }}/{{ eq.rate_unit }}</div>
+                        </div>
+                        <span class="badge badge-active">{{ eq.category }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-secondary">No agricultural machinery listed for rent.</p>
+                <a href="{{ url_for('equipment.index') }}" class="btn btn-outline btn-sm mt-1" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">Explore Rentals</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Barter Listings -->
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3>My Barter Listings</h3>
+                <a href="{{ url_for('barter.add') }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">+ Add Barter</a>
+            </div>
+            
+            {% if barter_listings %}
+                <ul style="list-style: none; padding: 0;">
+                {% for item in barter_listings %}
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <a href="{{ url_for('barter.details', item_id=item.id) }}" style="font-weight: 600;">{{ item.title }}</a>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Desire: {{ item.desired_item }}</div>
+                        </div>
+                        <span class="badge {% if item.status == 'active' %}badge-active{% else %}badge-closed{% endif %}">{{ item.status }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-secondary">You haven't listed any barter items yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Service Bookings -->
+    <div class="card">
+        <div class="card-body">
+            <h3>My Service Bookings</h3>
+            {% if service_bookings %}
+                <ul style="list-style: none; padding: 0;">
+                {% for booking in service_bookings %}
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);">
+                        <div class="flex flex-between">
+                            <a href="{{ url_for('services.details', service_id=booking.service_id) }}" style="font-weight: 600;">{{ booking.service.service_name }}</a>
+                            <span class="badge {% if booking.status == 'pending' %}badge-pending{% elif booking.status == 'accepted' %}badge-active{% else %}badge-closed{% endif %}">{{ booking.status }}</span>
+                        </div>
+                        <small class="text-secondary">Date: {{ booking.booking_date.strftime('%Y-%m-%d') }} | Provider: {{ booking.service.provider.name }}</small>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-secondary">You have no active service bookings.</p>
+                <a href="{{ url_for('services.index') }}" class="btn btn-outline btn-sm mt-1" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">Find Services</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

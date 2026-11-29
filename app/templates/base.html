@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rural Hub - Smart Rural Digital Ecosystem{% endblock %}</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet Interactive Maps CSS for Map Integration -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Utility Bar -->
+    <div class="topbar">
+        <div class="container topbar-container">
+            <div class="topbar-left">
+                <span>🌾 {{ t('tagline') }}</span>
+                <span class="badge badge-eco">🌱 Net-Zero Rural Initiative</span>
+            </div>
+            <div class="topbar-right">
+                <!-- Hindi / English Language Switcher (Feature 16) -->
+                <div class="lang-switch">
+                    <a href="{{ url_for('main.set_language', lang='en') }}" class="{% if current_lang == 'en' %}active{% endif %}">English</a>
+                    |
+                    <a href="{{ url_for('main.set_language', lang='hi') }}" class="{% if current_lang == 'hi' %}active{% endif %}">हिंदी</a>
+                </div>
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="btn-theme-toggle" title="Toggle Dark/Light Mode">🌙</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('main.index') }}" class="nav-brand">
+                <span class="brand-icon">🌱</span>
+                <span class="brand-text">{{ t('brand_name') }}</span>
+            </a>
+
+            <!-- Voice Search Bar Feature 8 -->
+            <div class="nav-voice-search">
+                <button type="button" id="voiceSearchBtn" class="btn-voice" title="Search with Hindi/English Voice">
+                    🎤 <span class="voice-label">Voice Search</span>
+                </button>
+                <div id="voiceStatus" class="voice-indicator" style="display: none;">Listening...</div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="{{ url_for('scrap.index') }}" class="nav-link">{{ t('nav_scrap') }}</a>
+                <a href="{{ url_for('equipment.index') }}" class="nav-link">{{ t('nav_equipment') }}</a>
+                <a href="{{ url_for('services.index') }}" class="nav-link">{{ t('nav_services') }}</a>
+                <a href="{{ url_for('barter.index') }}" class="nav-link">{{ t('nav_barter') }}</a>
+                <a href="{{ url_for('jobs.index') }}" class="nav-link">{{ t('nav_jobs') }}</a>
+                <a href="{{ url_for('donations.index') }}" class="nav-link">{{ t('nav_donations') }}</a>
+                <a href="{{ url_for('main.nearby_dealers') }}" class="nav-link">📍 {{ t('nav_dealers') }}</a>
+                <a href="{{ url_for('main.environmental_impact') }}" class="nav-link">🌍 {{ t('nav_impact') }}</a>
+                
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('verification.rewards') }}" class="nav-badge-link" title="Reward Points">
+                        ⭐ <span class="reward-pts">{{ current_user.reward_points or 0 }}</span>
+                    </a>
+                    <a href="{{ url_for('verification.notifications') }}" class="nav-badge-link" title="Notifications">
+                        🔔 {% if unread_notifs_count > 0 %}<span class="notif-count">{{ unread_notifs_count }}</span>{% endif %}
+                    </a>
+                    <a href="{{ url_for('dashboards.index') }}" class="btn btn-outline">{{ t('nav_dashboard') }}</a>
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-logout">{{ t('nav_logout') }}</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="nav-link">{{ t('nav_login') }}</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">{{ t('nav_register') }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Body Container -->
+    <main>
+        <div class="container">
+            <div class="alert-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span>{{ message }}</span>
+                                <button type="button" class="alert-close" onclick="this.parentElement.remove()">✕</button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Modern Rural Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">🌱 Rural Hub 2.0</div>
+                <p>A smart, AI-assisted, sustainable rural digital ecosystem empowering farmers, workers, dealers, and rural households.</p>
+                <div class="footer-badges">
+                    <span class="badge badge-active">Leaflet Map Enabled</span>
+                    <span class="badge badge-eco">Vercel Ready</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('main.ai_price_estimator') }}">🤖 AI Scrap Estimator</a></li>
+                    <li><a href="{{ url_for('main.ai_scrap_detection') }}">📸 AI Scrap Detection</a></li>
+                    <li><a href="{{ url_for('barter.smart_matches') }}">🤝 Smart Barter Matches</a></li>
+                    <li><a href="{{ url_for('equipment.index') }}">🚜 Farm Equipment Sharing</a></li>
+                    <li><a href="{{ url_for('jobs.index') }}">👷 Local Jobs & Workers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Market & Weather</h4>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('main.mandi') }}">🌾 Mandi Crop Rates</a></li>
+                    <li><a href="{{ url_for('main.weather') }}">🌤️ Weather Forecast</a></li>
+                    <li><a href="{{ url_for('main.forum') }}">🗣️ Farmer Community Forum</a></li>
+                    <li><a href="{{ url_for('main.about') }}">ℹ️ About Rural Hub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            &copy; 2026 Rural Hub 2.0. {{ t('footer_rights') }}
+        </div>
+    </footer>
+
+    <!-- Leaflet JS for Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

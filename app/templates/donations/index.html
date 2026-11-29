@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Community Donations & Free Giving - Rural Hub{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>🎁 Community Help & Donation Marketplace</h2>
+        <p class="text-secondary">Donate usable books, clothes, farming tools, and study tables to underprivileged village students and families.</p>
+    </div>
+    <div>
+        <a href="{{ url_for('donations.add') }}" class="btn btn-primary">+ List a Free Donation</a>
+    </div>
+</div>
+
+{% if donations %}
+<div class="grid grid-3">
+    {% for d in donations %}
+    <div class="card">
+        {% if d.image_url %}
+            <img src="{{ d.image_url }}" alt="{{ d.title }}" class="card-img">
+        {% else %}
+            <div style="height: 200px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">
+                🎁
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3 class="card-title" style="margin: 0;">{{ d.title }}</h3>
+                <span class="badge badge-active" style="background: #E0E7FF; color: #3730A3;">100% Free</span>
+            </div>
+
+            <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                🏷️ <strong>Category:</strong> {{ d.category }}<br>
+                ✨ <strong>Condition:</strong> {{ d.condition }}<br>
+                📍 <strong>Location:</strong> {{ d.location }}<br>
+                👤 <strong>Donor:</strong> {{ d.donor.name }}
+            </p>
+
+            <a href="{{ url_for('donations.details', item_id=d.id) }}" class="btn btn-outline" style="width: 100%; color: var(--primary-dark) !important; border-color: var(--primary-color);">Request Item</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 3rem 1.5rem;">
+    <h3>No donation items currently listed.</h3>
+    <p class="text-secondary mb-1">Have old books, children's clothes, or usable household tools? Help a neighbor in need.</p>
+    <a href="{{ url_for('donations.add') }}" class="btn btn-primary">+ Pledge a Community Donation</a>
+</div>
+{% endif %}
+{% endblock %}

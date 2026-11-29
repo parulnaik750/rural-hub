@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Local Jobs & Skilled Workers - Rural Hub{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>👷 Local Jobs & Village Worker Opportunities</h2>
+        <p class="text-secondary">Connecting local electricians, plumbers, tractor mechanics, drivers, and farm hands with neighborhood job openings.</p>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('jobs.post_job') }}" class="btn btn-primary">+ Post a Job Opening</a>
+        <a href="{{ url_for('jobs.worker_profile') }}" class="btn btn-outline" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">Create Worker Profile</a>
+    </div>
+</div>
+
+<!-- Featured Skilled Workers Carousel / Grid -->
+<div class="card mb-2" style="background: var(--bg-card-subtle);">
+    <div class="card-body">
+        <h3 style="margin-bottom: 0.8rem;">🌟 Verified Local Village Craftsmen & Workers</h3>
+        <div class="grid grid-3">
+            {% for w in workers %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="flex flex-between">
+                        <strong>{{ w.user.name }}</strong>
+                        <span class="badge badge-verified">Verified</span>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">
+                        🔧 <strong>Skill:</strong> {{ w.skill_category }}<br>
+                        ⏱️ <strong>Experience:</strong> {{ w.experience_years }} years<br>
+                        📍 <strong>Location:</strong> {{ w.location }}<br>
+                        💵 <strong>Daily Wage:</strong> ₹{{ w.daily_wage }}/day
+                    </p>
+                    <a href="tel:{{ w.user.mobile }}" class="btn btn-secondary btn-sm" style="width: 100%;">Call Worker ({{ w.user.mobile }})</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Available Jobs Grid -->
+<h3>Open Job Requirements</h3>
+{% if jobs %}
+<div class="grid grid-3 mt-1">
+    {% for job in jobs %}
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3 class="card-title" style="margin: 0;">{{ job.title }}</h3>
+                <span class="badge badge-active">{{ job.category }}</span>
+            </div>
+
+            <div style="margin: 0.5rem 0; font-size: 1.2rem; font-weight: 700; color: var(--secondary-color);">
+                ₹{{ job.wage }} <span style="font-size: 0.85rem; font-weight: normal; color: var(--text-secondary);">/ {{ job.wage_type }}</span>
+            </div>
+
+            <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                📍 <strong>Location:</strong> {{ job.location }}<br>
+                👤 <strong>Posted By:</strong> {{ job.employer.name }}<br>
+                {{ job.description[:100] }}...
+            </p>
+
+            <a href="{{ url_for('jobs.details', job_id=job.id) }}" class="btn btn-outline" style="width: 100%; color: var(--primary-dark) !important; border-color: var(--primary-color);">View Details & Apply</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 2.5rem 1.5rem; margin-top: 1rem;">
+    <h3>No active job requirements posted currently.</h3>
+    <p class="text-secondary mb-1">Need skilled farm help, plumbing, or masonry work done in your village?</p>
+    <a href="{{ url_for('jobs.post_job') }}" class="btn btn-primary">+ Post a Job Requirement</a>
+</div>
+{% endif %}
+{% endblock %}

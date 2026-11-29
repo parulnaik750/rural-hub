@@ -1,0 +1,89 @@
+<div class="mb-2">
+    <h3>Won Bids & Accepted Scrap Lots</h3>
+    {% if won_bids %}
+        <div class="grid grid-2">
+        {% for b in won_bids %}
+            <div class="card" style="border-left: 4px solid var(--primary-color);">
+                <div class="card-body">
+                    <div class="flex flex-between mb-1">
+                        <h4>{{ b.scrap_item.title }}</h4>
+                        <span class="badge badge-active">Won (₹{{ b.bid_amount }})</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 0.9rem;">
+                        👤 <strong>Seller:</strong> {{ b.scrap_item.owner.name }}<br>
+                        📞 <strong>Mobile:</strong> {{ b.scrap_item.owner.mobile }}<br>
+                        📍 <strong>Location:</strong> {{ b.scrap_item.location }}<br>
+                        ⚖️ <strong>Qty:</strong> {{ b.scrap_item.quantity }}
+                    </p>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+                        <a href="{{ url_for('scrap.details', item_id=b.scrap_item.id) }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color); flex: 1;">View Lot</a>
+                        <a href="tel:{{ b.scrap_item.owner.mobile }}" class="btn btn-primary btn-sm" style="flex: 1;">Call Seller</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-secondary">No won bids yet. Place competitive bids to win scrap auctions.</p>
+    {% endif %}
+</div>
+
+<div class="mb-2">
+    <h3>Door-to-Door Scrap Pickup Requests</h3>
+    {% if pickups %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                    <th style="padding: 0.75rem;">Item</th>
+                    <th style="padding: 0.75rem;">Customer</th>
+                    <th style="padding: 0.75rem;">Pickup Date</th>
+                    <th style="padding: 0.75rem;">Address</th>
+                    <th style="padding: 0.75rem;">Status</th>
+                    <th style="padding: 0.75rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pickups %}
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.75rem;">{{ p.scrap_item.title }}</td>
+                    <td style="padding: 0.75rem;">{{ p.customer.name }} ({{ p.customer.mobile }})</td>
+                    <td style="padding: 0.75rem;">{{ p.scheduled_date.strftime('%d %b %Y') }}</td>
+                    <td style="padding: 0.75rem;">{{ p.pickup_address }}</td>
+                    <td style="padding: 0.75rem;"><span class="badge badge-active">{{ p.status }}</span></td>
+                    <td style="padding: 0.75rem;">
+                        <form method="POST" action="{{ url_for('scrap.update_pickup_status', pickup_id=p.id) }}" style="display: flex; gap: 0.3rem;">
+                            <select name="status" class="form-control" style="padding: 0.2rem 0.4rem; font-size: 0.8rem;">
+                                <option value="Pickup Scheduled">Scheduled</option>
+                                <option value="Picked Up">Picked Up</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                            <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-secondary">No scheduled pickups at the moment.</p>
+    {% endif %}
+</div>
+
+<div>
+    <h3>All Active Bids Placed</h3>
+    {% if my_bids %}
+        <ul style="list-style: none; padding: 0;">
+            {% for bid in my_bids %}
+            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <a href="{{ url_for('scrap.details', item_id=bid.scrap_item.id) }}" style="font-weight: 600;">{{ bid.scrap_item.title }}</a>
+                    <span class="text-secondary" style="font-size: 0.85rem; margin-left: 0.5rem;">Bid Amount: <strong>₹{{ bid.bid_amount }}</strong></span>
+                </div>
+                <span class="badge {% if bid.status == 'accepted' %}badge-active{% elif bid.status == 'pending' %}badge-pending{% else %}badge-closed{% endif %}">{{ bid.status }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-secondary">You haven't placed any bids yet.</p>
+    {% endif %}
+</div>

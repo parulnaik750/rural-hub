@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dealer Dashboard - Rural Hub 2.0{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>Dealer Control Center</h2>
+        <p class="text-secondary">Logged in as: <strong>{{ current_user.name }}</strong> | Verified Scrap Buyer</p>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('scrap.index') }}" class="btn btn-primary">Browse New Scrap</a>
+        <a href="{{ url_for('main.ai_price_estimator') }}" class="btn btn-secondary">AI Rate Estimator</a>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    Welcome, <strong>{{ current_user.name }}</strong>. Track placed bids, view seller contact details upon acceptance, and manage door-to-door scrap collection pickups.
+</div>
+
+<div class="card mb-2">
+    <div class="card-body" id="dealer-data-container">
+        Loading active bids and pickup requests...
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch("{{ url_for('dashboards.dealer_data') }}")
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('dealer-data-container').innerHTML = html;
+        })
+        .catch(err => {
+            document.getElementById('dealer-data-container').innerHTML = '<p class="text-danger">Failed to load data.</p>';
+        });
+});
+</script>
+{% endblock %}

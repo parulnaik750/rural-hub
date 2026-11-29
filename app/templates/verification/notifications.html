@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}My Notifications - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="flex flex-between mb-2">
+        <h2>🔔 Notifications & Updates</h2>
+        <span class="badge badge-active">Real-time alerts</span>
+    </div>
+
+    <div class="card">
+        <div class="card-body" style="padding: 0;">
+            {% if notifications %}
+                <ul style="list-style: none; margin: 0; padding: 0;">
+                    {% for n in notifications %}
+                    <li style="padding: 1.2rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="color: var(--primary-dark); font-size: 1.05rem;">{{ n.title }}</strong>
+                            <p style="margin: 0.3rem 0; color: var(--text-secondary);">{{ n.message }}</p>
+                            <small style="color: var(--text-muted);">{{ n.created_at.strftime('%d %b %Y, %H:%M') }}</small>
+                        </div>
+                        {% if n.link %}
+                            <a href="{{ n.link }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">View</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div style="padding: 3rem; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📭</div>
+                    <h3>No new notifications</h3>
+                    <p class="text-secondary">You are all caught up!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

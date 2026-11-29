@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Master Admin Control Center - Rural Hub 2.0{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>Master Admin Analytics & Verification Center</h2>
+        <p class="text-secondary">Comprehensive governance across users, transactions, dealer verification, and circular eco metrics.</p>
+    </div>
+    <span class="badge badge-eco">System Status: Operational</span>
+</div>
+
+<!-- Key Metric Badges -->
+<div class="grid grid-4 mb-2">
+    <div class="card" style="border-top: 4px solid var(--primary-color);">
+        <div class="card-body text-center">
+            <h3 style="font-size: 2rem; color: var(--primary-dark);">{{ stats.total_users }}</h3>
+            <p class="text-secondary" style="font-weight: 600;">Registered Members</p>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--secondary-color);">
+        <div class="card-body text-center">
+            <h3 style="font-size: 2rem; color: var(--secondary-dark);">{{ stats.total_dealers }}</h3>
+            <p class="text-secondary" style="font-weight: 600;">Scrap Dealers</p>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--tertiary-color);">
+        <div class="card-body text-center">
+            <h3 style="font-size: 2rem; color: var(--tertiary-color);">{{ stats.total_equipment }}</h3>
+            <p class="text-secondary" style="font-weight: 600;">Farm Machinery</p>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid #10B981;">
+        <div class="card-body text-center">
+            <h3 style="font-size: 2rem; color: #047857;">{{ stats.total_donations }}</h3>
+            <p class="text-secondary" style="font-weight: 600;">Community Donations</p>
+        </div>
+    </div>
+</div>
+
+<!-- Secondary Metrics -->
+<div class="grid grid-4 mb-2">
+    <div class="card">
+        <div class="card-body text-center">
+            <h3>{{ stats.total_bids }}</h3>
+            <p class="text-secondary">Scrap Bids</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body text-center">
+            <h3>{{ stats.total_services }}</h3>
+            <p class="text-secondary">Services Listed</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body text-center">
+            <h3>{{ stats.total_jobs }}</h3>
+            <p class="text-secondary">Job Openings</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body text-center">
+            <h3>{{ stats.total_pickups }}</h3>
+            <p class="text-secondary">Pickups Logged</p>
+        </div>
+    </div>
+</div>
+
+<!-- Feature 9: Dealer Verification Panel -->
+{% if unverified_dealers %}
+<div class="card mb-2" style="border: 2px solid var(--secondary-color);">
+    <div class="card-body">
+        <h3 style="color: var(--secondary-dark); margin-bottom: 0.8rem;">⚠️ Pending Dealer Verification Approvals</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                    <th style="padding: 0.5rem;">Dealer Name</th>
+                    <th style="padding: 0.5rem;">Mobile</th>
+                    <th style="padding: 0.5rem;">Email</th>
+                    <th style="padding: 0.5rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in unverified_dealers %}
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.5rem; font-weight: 600;">{{ d.name }}</td>
+                    <td style="padding: 0.5rem;">{{ d.mobile }}</td>
+                    <td style="padding: 0.5rem;">{{ d.email }}</td>
+                    <td style="padding: 0.5rem;">
+                        <form method="POST" action="{{ url_for('admin.verify_user', user_id=d.id) }}">
+                            <input type="hidden" name="badge" value="Verified Scrap Dealer">
+                            <button type="submit" class="btn btn-primary btn-sm">Grant Verified Badge</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Registrations -->
+<div class="card">
+    <div class="card-body">
+        <h3>Recent Platform Registrations</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                    <th style="padding: 0.75rem;">Name</th>
+                    <th style="padding: 0.75rem;">Email</th>
+                    <th style="padding: 0.75rem;">Role</th>
+                    <th style="padding: 0.75rem;">Status</th>
+                    <th style="padding: 0.75rem;">Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in recent_users %}
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.75rem; font-weight: 600;">{{ user.name }}</td>
+                    <td style="padding: 0.75rem;">{{ user.email }}</td>
+                    <td style="padding: 0.75rem;"><span class="badge badge-active">{{ user.role }}</span></td>
+                    <td style="padding: 0.75rem;">
+                        {% if user.is_verified %}
+                            <span class="badge badge-verified">✓ Verified</span>
+                        {% else %}
+                            <span class="badge badge-pending">Standard</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 0.75rem; color: var(--text-secondary);">{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

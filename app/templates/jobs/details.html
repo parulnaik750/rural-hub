@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} - Rural Hub Jobs{% endblock %}
+
+{% block content %}
+<div class="mb-1">
+    <a href="{{ url_for('jobs.index') }}">&larr; Back to Job Listings</a>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h2>{{ job.title }}</h2>
+                <span class="badge badge-active">{{ job.category }}</span>
+            </div>
+
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 1rem;">
+                ₹{{ job.wage }} <span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">/ per {{ job.wage_type }}</span>
+            </div>
+
+            <p><strong>Employer / Farmer:</strong> {{ job.employer.name }}</p>
+            <p><strong>Work Location:</strong> {{ job.location }}</p>
+            <p><strong>Phone:</strong> {{ job.contact_phone }}</p>
+            <p><strong>Status:</strong> {{ job.status | capitalize }}</p>
+
+            <h4 class="mt-1">Job Description & Scope:</h4>
+            <p class="text-secondary">{{ job.description }}</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="card">
+            <div class="card-body">
+                <h3>Apply for this Work</h3>
+                <p class="text-secondary mb-1">Directly notify the employer with your work interest.</p>
+
+                {% if current_user.is_authenticated %}
+                    {% if current_user.id != job.employer_id %}
+                        <form method="POST" action="{{ url_for('jobs.apply', job_id=job.id) }}">
+                            <div class="form-group">
+                                <label class="form-label" for="message">Your Experience / Message</label>
+                                <textarea id="message" name="message" rows="4" class="form-control" placeholder="Briefly state your experience and availability..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-info">You posted this job opportunity.</div>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-info">Please <a href="{{ url_for('auth.login') }}">login</a> to apply.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

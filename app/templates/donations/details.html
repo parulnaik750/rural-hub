@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title }} - Community Donation{% endblock %}
+
+{% block content %}
+<div class="mb-1">
+    <a href="{{ url_for('donations.index') }}">&larr; Back to Donations</a>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="{{ item.title }}" style="width: 100%; max-height: 380px; object-fit: cover;">
+        {% else %}
+            <div style="height: 250px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                🎁
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h2>{{ item.title }}</h2>
+                <span class="badge badge-active">Free Donation</span>
+            </div>
+
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Condition:</strong> {{ item.condition }}</p>
+            <p><strong>Donor Name:</strong> {{ item.donor.name }}</p>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+
+            <h4 class="mt-1">Item Description:</h4>
+            <p class="text-secondary">{{ item.description }}</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="card">
+            <div class="card-body">
+                <h3>Request this Free Item</h3>
+                <p class="text-secondary mb-1">Let the donor know how this donation will assist your family or studies.</p>
+
+                {% if current_user.is_authenticated %}
+                    {% if current_user.id != item.donor_id %}
+                        <form method="POST" action="{{ url_for('donations.claim', item_id=item.id) }}">
+                            <div class="form-group">
+                                <label class="form-label" for="reason">Why do you need this item?</label>
+                                <textarea id="reason" name="reason" rows="4" class="form-control" placeholder="Provide a brief explanation..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Donation Request</button>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-info">You are the generous donor of this item!</div>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-info">Please <a href="{{ url_for('auth.login') }}">login</a> to request donations.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

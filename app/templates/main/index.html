@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Rural Hub 2.0 - Smart Rural Digital Ecosystem{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Modern Glassmorphic Hero */
+.hero-v2 {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.92) 0%, rgba(4, 120, 87, 0.85) 50%, rgba(16, 185, 129, 0.75) 100%), url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80") center/cover no-repeat;
+    color: #ffffff;
+    padding: 5rem 2.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2.5rem;
+    box-shadow: 0 20px 40px -10px rgba(6, 78, 59, 0.35);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-v2 h1 {
+    color: #ffffff;
+    font-size: 3.4rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.hero-v2 p {
+    font-size: 1.3rem;
+    max-width: 760px;
+    margin-bottom: 2.2rem;
+    color: #ECFDF5;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* 17 Feature Hub Modern Clean Cards */
+.quick-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 4rem;
+}
+
+.quick-feature-pill {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.1rem;
+    text-align: center;
+    color: var(--text-main);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-feature-pill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10B981, #F59E0B);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.quick-feature-pill:hover {
+    transform: translateY(-5px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: var(--shadow-hover);
+    color: var(--primary-color);
+}
+
+.quick-feature-pill:hover::before {
+    opacity: 1;
+}
+
+.pill-icon {
+    font-size: 2.3rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+}
+
+.pill-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+/* Glassmorphic Impact Ribbon */
+.impact-ribbon {
+    background: linear-gradient(135deg, #064E3B 0%, #047857 50%, #059669 100%);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    margin-bottom: 4rem;
+    box-shadow: 0 15px 35px -5px rgba(6, 78, 59, 0.25);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.impact-stat-item {
+    text-align: center;
+}
+
+.impact-stat-number {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #FDE047;
+    letter-spacing: -1px;
+}
+
+.impact-stat-label {
+    font-size: 0.92rem;
+    color: #D1FAE5;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.3rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Modern Hero Section -->
+<div class="hero-v2">
+    <div style="max-width: 820px;">
+        <span class="badge badge-active mb-1" style="background: rgba(255, 255, 255, 0.2); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px);">
+            🌱 {{ t('tagline') }}
+        </span>
+        <h1>{{ t('hero_title') }}</h1>
+        <p>{{ t('hero_subtitle') }}</p>
+        <div class="hero-cta">
+            <a href="{{ url_for('scrap.add') }}" class="btn btn-primary" style="padding: 0.85rem 2rem; font-size: 1.05rem;">
+                ♻️ {{ t('list_scrap') }}
+            </a>
+            <a href="{{ url_for('equipment.index') }}" class="btn btn-outline" style="padding: 0.85rem 2rem; font-size: 1.05rem;">
+                🚜 {{ t('rent_equipment') }}
+            </a>
+            <a href="{{ url_for('main.ai_price_estimator') }}" class="btn" style="background: rgba(255, 255, 255, 0.2); color: white; border: 1px solid rgba(255, 255, 255, 0.4); padding: 0.85rem 1.8rem; backdrop-filter: blur(8px);">
+                🤖 AI Price Estimator
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 17 Feature Modules Hub Grid -->
+<div class="text-center mb-2">
+    <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.5px;">Ecosystem Quick Access</h2>
+    <p class="text-muted">Connecting farmers, local mechanics, recyclers, and rural households in one intelligent network.</p>
+</div>
+
+<div class="quick-feature-grid">
+    <a href="{{ url_for('main.ai_price_estimator') }}" class="quick-feature-pill">
+        <span class="pill-icon">🤖</span>
+        <span class="pill-label">AI Price Estimator</span>
+    </a>
+    <a href="{{ url_for('main.ai_scrap_detection') }}" class="quick-feature-pill">
+        <span class="pill-icon">📸</span>
+        <span class="pill-label">AI Photo Detection</span>
+    </a>
+    <a href="{{ url_for('main.nearby_dealers') }}" class="quick-feature-pill">
+        <span class="pill-icon">📍</span>
+        <span class="pill-label">Nearby Scrap Dealers</span>
+    </a>
+    <a href="{{ url_for('barter.smart_matches') }}" class="quick-feature-pill">
+        <span class="pill-icon">🤝</span>
+        <span class="pill-label">Smart Barter Swaps</span>
+    </a>
+    <a href="{{ url_for('equipment.index') }}" class="quick-feature-pill">
+        <span class="pill-icon">🚜</span>
+        <span class="pill-label">Equipment Rental</span>
+    </a>
+    <a href="{{ url_for('jobs.index') }}" class="quick-feature-pill">
+        <span class="pill-icon">👷</span>
+        <span class="pill-label">Local Jobs & Workers</span>
+    </a>
+    <a href="{{ url_for('verification.rewards') }}" class="quick-feature-pill">
+        <span class="pill-icon">⭐</span>
+        <span class="pill-label">Reward Points</span>
+    </a>
+    <a href="{{ url_for('donations.index') }}" class="quick-feature-pill">
+        <span class="pill-icon">🎁</span>
+        <span class="pill-label">Community Giving</span>
+    </a>
+    <a href="{{ url_for('main.mandi') }}" class="quick-feature-pill">
+        <span class="pill-icon">🌾</span>
+        <span class="pill-label">Mandi Crop Rates</span>
+    </a>
+    <a href="{{ url_for('main.weather') }}" class="quick-feature-pill">
+        <span class="pill-icon">🌤️</span>
+        <span class="pill-label">Weather Forecast</span>
+    </a>
+    <a href="{{ url_for('main.environmental_impact') }}" class="quick-feature-pill">
+        <span class="pill-icon">🌍</span>
+        <span class="pill-label">Eco Net-Zero Stats</span>
+    </a>
+    <a href="{{ url_for('main.forum') }}" class="quick-feature-pill">
+        <span class="pill-icon">🗣️</span>
+        <span class="pill-label">Village Forum</span>
+    </a>
+</div>
+
+<!-- Environmental Impact Ribbon -->
+<div class="impact-ribbon">
+    <div class="impact-stat-item">
+        <div class="impact-stat-number">{{ impact.total_scrap_recycled_kg }} kg</div>
+        <div class="impact-stat-label">Scrap Recycled & Diverted</div>
+    </div>
+    <div class="impact-stat-item">
+        <div class="impact-stat-number">{{ impact.co2_saved_kg }} kg</div>
+        <div class="impact-stat-label">CO₂ Footprint Avoided</div>
+    </div>
+    <div class="impact-stat-item">
+        <div class="impact-stat-number">{{ impact.trees_saved_equiv }}</div>
+        <div class="impact-stat-label">Annual Tree Equivalents</div>
+    </div>
+    <div class="impact-stat-item">
+        <div class="impact-stat-number">{{ impact.total_items_reused }}</div>
+        <div class="impact-stat-label">Goods Reused via Barter/Donation</div>
+    </div>
+</div>
+
+<!-- Core Marketplace Categories Showcase -->
+<div class="mb-2">
+    <div class="flex flex-between mb-1">
+        <h2 style="font-weight: 800; letter-spacing: -0.5px;">Active Scrap Listings</h2>
+        <a href="{{ url_for('scrap.index') }}" class="btn btn-outline btn-sm" style="color: var(--primary-color) !important; border-color: var(--primary-color);">View All Scrap &rarr;</a>
+    </div>
+
+    <div class="grid grid-3">
+        {% for item in recent_scraps %}
+        <div class="card">
+            {% if item.image_url %}
+                <img src="{{ item.image_url }}" alt="{{ item.title }}" class="card-img">
+            {% else %}
+                <div style="height: 190px; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 2.4rem;">
+                    ♻️
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <div class="flex flex-between mb-1">
+                    <h3 class="card-title" style="margin: 0; font-size: 1.15rem;">{{ item.title }}</h3>
+                    <span class="badge badge-active">{{ item.category }}</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                    ⚖️ <strong>Weight:</strong> {{ item.quantity }}<br>
+                    📍 <strong>Location:</strong> {{ item.location }}
+                </p>
+                <a href="{{ url_for('scrap.details', item_id=item.id) }}" class="btn btn-secondary btn-sm" style="width: 100%;">Place Bid / Inspect</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

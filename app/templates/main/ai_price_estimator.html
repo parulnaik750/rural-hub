@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}AI Scrap Price Estimator - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <div class="mb-2 text-center">
+        <h2>🤖 AI-Based Scrap Price Estimator</h2>
+        <p class="text-secondary">Calculate fair market valuation before selling to scrap dealers. Get approximate mandi benchmark quotes.</p>
+    </div>
+
+    <div class="grid grid-2 mb-2">
+        <!-- Input Form -->
+        <div class="card">
+            <div class="card-body">
+                <h3 style="margin-bottom: 1rem;">Enter Scrap Details</h3>
+                <form method="POST" action="{{ url_for('main.ai_price_estimator') }}">
+                    <div class="form-group">
+                        <label class="form-label" for="category">Scrap Material Category</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="Iron" {% if category == 'Iron' %}selected{% endif %}>Iron / Loha (लोहा)</option>
+                            <option value="Copper" {% if category == 'Copper' %}selected{% endif %}>Copper / Tamba (तांबा - High Value)</option>
+                            <option value="Aluminium" {% if category == 'Aluminium' %}selected{% endif %}>Aluminium (एल्युमिनियम)</option>
+                            <option value="Plastic" {% if category == 'Plastic' %}selected{% endif %}>Plastic (प्लास्टिक / बोतल)</option>
+                            <option value="Paper" {% if category == 'Paper' %}selected{% endif %}>Paper / Raddi (रद्दी / अखबार)</option>
+                            <option value="Cardboard" {% if category == 'Cardboard' %}selected{% endif %}>Cardboard / Gatta (गत्ता / कार्टन)</option>
+                            <option value="E-Waste" {% if category == 'E-Waste' %}selected{% endif %}>E-Waste (इलेक्ट्रॉनिक कचरा)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="weight">Estimated Weight (in Kilograms)</label>
+                        <input type="number" step="0.5" min="0.5" id="weight" name="weight" class="form-control" value="{{ weight }}" required>
+                        <small class="text-secondary">Enter approximate weight in KG</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">Calculate Estimated Value</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Valuation Results Display -->
+        <div class="card" style="background: var(--bg-card-subtle); border: 2px solid var(--primary-light);">
+            <div class="card-body">
+                <div class="flex flex-between mb-1">
+                    <span class="badge badge-active">AI Valuation Report</span>
+                    <span style="font-size: 0.85rem; color: var(--text-secondary);">Today's Mandi Benchmark</span>
+                </div>
+
+                <div style="margin: 1.5rem 0; text-align: center;">
+                    <span style="font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase;">Estimated Value Range</span>
+                    <div style="font-size: 2.8rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; margin: 0.5rem 0;">
+                        ₹{{ result.min_price }} - ₹{{ result.max_price }}
+                    </div>
+                    <div style="font-size: 1.1rem; color: var(--secondary-color); font-weight: 600;">
+                        Average Expected Rate: ₹{{ result.estimated_price }} (~₹{{ result.rate_per_kg }}/kg)
+                    </div>
+                </div>
+
+                <div style="border-top: 1px dashed var(--border-color); padding-top: 1rem; margin-top: 1rem; font-size: 0.9rem;">
+                    <div class="flex flex-between mb-1">
+                        <span>🌱 Estimated CO₂ Saved:</span>
+                        <strong>{{ result.co2_saved_kg }} kg CO₂e</strong>
+                    </div>
+                    <div class="flex flex-between mb-1">
+                        <span>⚖️ Weight Assessed:</span>
+                        <strong>{{ result.weight_kg }} kg</strong>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="font-size: 0.8rem; margin-top: 1.2rem; padding: 0.6rem 0.8rem;">
+                    ⚠️ {{ result.disclaimer }}
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; margin-top: 1.2rem;">
+                    <a href="{{ url_for('scrap.add') }}" class="btn btn-primary" style="flex: 1;">List on Marketplace</a>
+                    <a href="{{ url_for('main.nearby_dealers') }}" class="btn btn-outline" style="color: var(--primary-dark) !important; border-color: var(--primary-color); flex: 1;">Find Dealers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

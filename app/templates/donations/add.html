@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Usable Item - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 0 auto;">
+    <div class="mb-1">
+        <a href="{{ url_for('donations.index') }}">&larr; Back to Donations</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2>🎁 List a Community Donation</h2>
+            <p class="text-secondary mb-2">Help students and local families by donating items you no longer use.</p>
+
+            <form method="POST" action="{{ url_for('donations.add') }}" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label class="form-label" for="title">Item Name</label>
+                    <input type="text" id="title" name="title" class="form-control" placeholder="e.g. NCERT Science Books Class 10 & School Bag" required>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="category">Category</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="Books & Stationery">Books & Stationery</option>
+                            <option value="Clothes & Blankets">Clothes & Blankets</option>
+                            <option value="Furniture & Study Table">Furniture & Study Table</option>
+                            <option value="Farming Hand Tools">Farming Hand Tools</option>
+                            <option value="Electronics & Appliances">Electronics & Appliances</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="condition">Condition</label>
+                        <select id="condition" name="condition" class="form-control" required>
+                            <option value="Like New">Like New</option>
+                            <option value="Good Condition">Good Condition</option>
+                            <option value="Usable / Fair">Usable / Fair</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Location / Village</label>
+                    <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Village Kanwan" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">Item Details</label>
+                    <textarea id="description" name="description" rows="3" class="form-control" placeholder="Mention size, edition, or pickup availability..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="image">Item Photo</label>
+                    <input type="file" id="image" name="image" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Pledge Donation (+40 Reward Points)</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}My Skilled Worker Profile - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-body">
+            <h2>👷 Create or Edit Your Worker Profile</h2>
+            <p class="text-secondary mb-2">Display your skills and get called directly by farmers and local contractors.</p>
+
+            <form method="POST" action="{{ url_for('jobs.worker_profile') }}">
+                <div class="form-group">
+                    <label class="form-label" for="skill_category">Primary Trade / Skill</label>
+                    <select id="skill_category" name="skill_category" class="form-control" required>
+                        <option value="Electrician & Motor Pump" {% if profile and profile.skill_category == 'Electrician & Motor Pump' %}selected{% endif %}>Electrician & Motor Pump Specialist</option>
+                        <option value="Plumbing & Pipeline" {% if profile and profile.skill_category == 'Plumbing & Pipeline' %}selected{% endif %}>Plumbing & Drip Pipeline Specialist</option>
+                        <option value="Tractor Mechanic" {% if profile and profile.skill_category == 'Tractor Mechanic' %}selected{% endif %}>Tractor & Farm Implements Mechanic</option>
+                        <option value="Carpenter & Woodwork" {% if profile and profile.skill_category == 'Carpenter & Woodwork' %}selected{% endif %}>Carpenter & Woodwork</option>
+                        <option value="Driver / Harvester Operator" {% if profile and profile.skill_category == 'Driver / Harvester Operator' %}selected{% endif %}>Heavy Vehicle Driver / Harvester Operator</option>
+                        <option value="Agricultural Field Expert" {% if profile and profile.skill_category == 'Agricultural Field Expert' %}selected{% endif %}>Agricultural Field Expert / Pruning</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="experience_years">Years of Experience</label>
+                        <input type="number" min="0" id="experience_years" name="experience_years" class="form-control" value="{{ profile.experience_years if profile else 2 }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="daily_wage">Expected Daily Wage (₹)</label>
+                        <input type="number" step="50" min="100" id="daily_wage" name="daily_wage" class="form-control" value="{{ profile.daily_wage if profile else 500 }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Your Operating Village / District</label>
+                    <input type="text" id="location" name="location" class="form-control" value="{{ profile.location if profile else '' }}" placeholder="e.g. Depalpur, Indore" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bio">Short Bio & Past Work Summary</label>
+                    <textarea id="bio" name="bio" rows="3" class="form-control" placeholder="Describe previous projects or machinery you excel at...">{{ profile.bio if profile else '' }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Verified Worker Profile (+25 Points)</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Nearby Verified Scrap Dealers - Rural Hub{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>📍 Nearby Verified Scrap Dealers</h2>
+        <p class="text-secondary">Locate trusted recycling partners, check market rates, and view transparent distance info.</p>
+    </div>
+    <div>
+        <a href="{{ url_for('scrap.index') }}" class="btn btn-outline" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">Browse Scrap Market</a>
+    </div>
+</div>
+
+<!-- Search & Location Filter Bar -->
+<div class="card mb-2" style="padding: 1rem;">
+    <form method="GET" action="{{ url_for('main.nearby_dealers') }}" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 200px;">
+            <label class="form-label" for="location">Search by Town / Village or PIN Code</label>
+            <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Indore, Ujjain, Dhar, Bhopal..." value="{{ search_loc }}">
+        </div>
+        <button type="submit" class="btn btn-secondary">Search Location</button>
+        <button type="button" class="btn btn-primary" onclick="locateMe()">📍 Use Current GPS</button>
+        <a href="{{ url_for('main.nearby_dealers') }}" class="btn btn-outline" style="color: var(--text-secondary) !important; border-color: var(--border-color);">Clear</a>
+    </form>
+</div>
+
+<!-- Interactive Map Container -->
+<div class="card mb-2" style="padding: 1rem;">
+    <h3 style="margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🗺️</span> Interactive Dealer Locator Map
+    </h3>
+    <div id="dealerMap" class="map-container"></div>
+    <small class="text-secondary" style="display: block; margin-top: 0.5rem;">
+        * Click any pin marker on the map to view verified dealer credentials and contact info.
+    </small>
+</div>
+
+<!-- Dealer Cards Grid -->
+<div class="grid grid-3">
+    {% for d in dealers %}
+    <div class="card">
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3 class="card-title" style="margin: 0;">{{ d.name }}</h3>
+                {% if d.is_verified %}
+                    <span class="badge badge-verified">✓ Verified Dealer</span>
+                {% else %}
+                    <span class="badge badge-pending">Registered</span>
+                {% endif %}
+            </div>
+            
+            <p style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">
+                📍 <strong>Location:</strong> {{ d.location }}<br>
+                ⭐ <strong>Rating:</strong> {{ d.rating }}/5.0 ({{ d.reviews }} reviews)<br>
+                {% if d.distance_km %}
+                    🚗 <strong>Distance:</strong> <span style="color: var(--primary-color); font-weight: bold;">{{ d.distance_km }} km away</span><br>
+                {% endif %}
+                📞 <strong>Contact:</strong> {{ d.mobile }}
+            </p>
+            
+            <div style="margin: 0.8rem 0;">
+                <span class="text-secondary" style="font-size: 0.8rem; font-weight: 600;">ACCEPTED MATERIALS:</span>
+                <div style="display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.3rem;">
+                    {% for cat in d.categories %}
+                        <span class="badge badge-active" style="font-size: 0.7rem;">{{ cat }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <a href="tel:{{ d.mobile }}" class="btn btn-primary btn-sm" style="flex: 1;">Call Dealer</a>
+                <a href="{{ url_for('scrap.add') }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color); flex: 1;">Sell Scrap</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let map;
+let markers = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Leaflet map centered at Central MP (benchmark rural hub)
+    map = L.map('dealerMap').setView([22.75, 75.88], 9);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    const dealerData = [
+        {% for d in dealers %}
+        {
+            name: "{{ d.name }}",
+            location: "{{ d.location }}",
+            mobile: "{{ d.mobile }}",
+            rating: "{{ d.rating }}",
+            lat: {{ d.lat }},
+            lon: {{ d.lon }},
+            verified: {{ 'true' if d.is_verified else 'false' }}
+        },
+        {% endfor %}
+    ];
+
+    dealerData.forEach(dealer => {
+        const marker = L.marker([dealer.lat, dealer.lon]).addTo(map);
+        const popupContent = `
+            <div style="font-family: inherit; font-size: 0.9rem;">
+                <strong style="color: #1B5E20; font-size: 1rem;">${dealer.name}</strong><br>
+                <span style="color: #6B7280;">📍 ${dealer.location}</span><br>
+                <span>⭐ Rating: ${dealer.rating}/5.0</span><br>
+                <span style="font-weight: 600;">📞 ${dealer.mobile}</span><br>
+                <span style="display: inline-block; margin-top: 4px; background: #DCFCE7; color: #166534; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">Verified Rural Buyer</span>
+            </div>
+        `;
+        marker.bindPopup(popupContent);
+        markers.push(marker);
+    });
+});
+
+function locateMe() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const userLat = position.coords.latitude;
+            const userLon = position.coords.longitude;
+            map.setView([userLat, userLon], 11);
+            L.circle([userLat, userLon], { radius: 1000, color: '#EF6C00' }).addTo(map).bindPopup('Your Current Location').openPopup();
+        }, () => {
+            alert('Location permission denied or unavailable. Showing default regional map.');
+        });
+    } else {
+        alert('Geolocation not supported in your browser.');
+    }
+}
+</script>
+{% endblock %}

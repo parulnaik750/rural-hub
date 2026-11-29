@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Agricultural Equipment Rental - Rural Hub{% endblock %}
+
+{% block content %}
+<div class="flex flex-between mb-2">
+    <div>
+        <h2>🚜 Agricultural Equipment Rental Marketplace</h2>
+        <p class="text-secondary">Rent tractors, rotavators, harvesters, and irrigation pumps directly from local farmers at affordable rates.</p>
+    </div>
+    <div>
+        <a href="{{ url_for('equipment.add') }}" class="btn btn-primary">+ List Equipment for Rent</a>
+    </div>
+</div>
+
+<!-- Search & Category Filters -->
+<div class="card mb-2" style="padding: 1rem;">
+    <form method="GET" action="{{ url_for('equipment.index') }}" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="category">Equipment Category</label>
+            <select id="category" name="category" class="form-control">
+                <option value="">All Categories</option>
+                <option value="Tractor" {% if request.args.get('category') == 'Tractor' %}selected{% endif %}>Tractor</option>
+                <option value="Rotavator" {% if request.args.get('category') == 'Rotavator' %}selected{% endif %}>Rotavator</option>
+                <option value="Water Pump" {% if request.args.get('category') == 'Water Pump' %}selected{% endif %}>Water Pump / Diesel Engine</option>
+                <option value="Harvester" {% if request.args.get('category') == 'Harvester' %}selected{% endif %}>Harvester / Thresher</option>
+                <option value="Cultivator" {% if request.args.get('category') == 'Cultivator' %}selected{% endif %}>Cultivator / Seed Drill</option>
+                <option value="Sprayer" {% if request.args.get('category') == 'Sprayer' %}selected{% endif %}>Power Sprayer</option>
+            </select>
+        </div>
+        <div style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="location">Location / Village</label>
+            <input type="text" id="location" name="location" class="form-control" placeholder="Search village or district..." value="{{ request.args.get('location', '') }}">
+        </div>
+        <button type="submit" class="btn btn-secondary">Filter Equipment</button>
+        <a href="{{ url_for('equipment.index') }}" class="btn btn-outline" style="color: var(--text-secondary) !important; border-color: var(--border-color);">Clear</a>
+    </form>
+</div>
+
+<!-- Equipment Grid -->
+{% if equipment_list %}
+<div class="grid grid-3">
+    {% for item in equipment_list %}
+    <div class="card">
+        {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" class="card-img">
+        {% else %}
+            <div style="height: 200px; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">
+                🚜
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <div class="flex flex-between mb-1">
+                <h3 class="card-title" style="margin: 0;">{{ item.name }}</h3>
+                <span class="badge badge-active">{{ item.category }}</span>
+            </div>
+
+            <div style="margin: 0.8rem 0;">
+                <span style="font-size: 1.4rem; font-weight: 800; color: var(--primary-color);">₹{{ item.rental_rate }}</span>
+                <span class="text-secondary" style="font-size: 0.9rem;">/ per {{ item.rate_unit }}</span>
+            </div>
+
+            <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                📍 <strong>Location:</strong> {{ item.location }}<br>
+                👤 <strong>Owner:</strong> {{ item.owner.name }}<br>
+                {{ item.description[:90] }}...
+            </p>
+
+            <a href="{{ url_for('equipment.details', item_id=item.id) }}" class="btn btn-outline" style="width: 100%; color: var(--primary-dark) !important; border-color: var(--primary-color);">View Details & Book</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 3rem 1.5rem;">
+    <h3>No agricultural equipment listed in this area yet.</h3>
+    <p class="text-secondary mb-1">Have an idle tractor or farm implement? Rent it out to neighboring farmers and earn extra income.</p>
+    <a href="{{ url_for('equipment.add') }}" class="btn btn-primary">+ List Agricultural Machinery</a>
+</div>
+{% endif %}
+{% endblock %}

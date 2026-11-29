@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}List Agricultural Equipment - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <div class="mb-1">
+        <a href="{{ url_for('equipment.index') }}">&larr; Back to Equipment Marketplace</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2>🚜 List Agricultural Machinery for Rent</h2>
+            <p class="text-secondary mb-2">Turn idle farm implements into a steady earning opportunity for your family.</p>
+
+            <form method="POST" action="{{ url_for('equipment.add') }}" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label class="form-label" for="name">Equipment Title / Model</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Swaraj 744 FE 48 HP Tractor with Trolley" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" name="category" class="form-control" required>
+                        <option value="Tractor">Tractor</option>
+                        <option value="Rotavator">Rotavator</option>
+                        <option value="Water Pump">Water Pump / Engine</option>
+                        <option value="Harvester">Harvester / Combine</option>
+                        <option value="Cultivator">Cultivator / Ploughs</option>
+                        <option value="Sprayer">Power Sprayer</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="rental_rate">Rental Price (₹)</label>
+                        <input type="number" step="10" min="50" id="rental_rate" name="rental_rate" class="form-control" placeholder="e.g. 500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="rate_unit">Billing Unit</label>
+                        <select id="rate_unit" name="rate_unit" class="form-control" required>
+                            <option value="hour">Per Hour</option>
+                            <option value="day">Per Day</option>
+                            <option value="acre">Per Acre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Location / Village / District</label>
+                    <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Badnawar, Dhar, MP" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">Detailed Description & Condition</label>
+                    <textarea id="description" name="description" rows="4" class="form-control" placeholder="Mention HP, diesel condition, implement attachments included..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="image">Upload Equipment Photo</label>
+                    <input type="file" id="image" name="image" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Equipment Listing (+20 Points)</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

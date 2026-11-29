@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Environmental Impact & Sustainability Dashboard - Rural Hub{% endblock %}
+
+{% block content %}
+<div class="mb-2 text-center">
+    <h2>🌍 Environmental Impact & Net-Zero Dashboard</h2>
+    <p class="text-secondary">Tracking circular economy progress across rural communities: scrap diverted, materials reused, and carbon emissions saved.</p>
+</div>
+
+<!-- High-Level Metric Tiles -->
+<div class="grid grid-4 mb-2">
+    <div class="card" style="border-top: 4px solid var(--primary-color);">
+        <div class="card-body text-center">
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--primary-dark);">{{ impact.total_scrap_recycled_kg }} kg</div>
+            <p style="color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">Scrap Recycled</p>
+            <small class="badge badge-active">Active Mandi Diversion</small>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--secondary-color);">
+        <div class="card-body text-center">
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-dark);">{{ impact.co2_saved_kg }} kg</div>
+            <p style="color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">CO₂ Emissions Saved</p>
+            <small class="badge badge-eco">GHG Avoidance</small>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--tertiary-color);">
+        <div class="card-body text-center">
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--tertiary-color);">{{ impact.landfill_diverted_kg }} kg</div>
+            <p style="color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">Landfill Waste Diverted</p>
+            <small class="badge badge-active">Circular Economy</small>
+        </div>
+    </div>
+
+    <div class="card" style="border-top: 4px solid #10B981;">
+        <div class="card-body text-center">
+            <div style="font-size: 2.2rem; font-weight: 800; color: #047857;">{{ impact.trees_saved_equiv }}</div>
+            <p style="color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">Equivalent Trees Saved</p>
+            <small class="badge badge-eco">Annual Tree Absorption</small>
+        </div>
+    </div>
+</div>
+
+<!-- Reuse & Community Sharing Breakdown -->
+<div class="grid grid-2 mb-2">
+    <div class="card">
+        <div class="card-body">
+            <h3>Circular Resource Milestones</h3>
+            <div style="margin-top: 1.5rem;">
+                <div class="flex flex-between mb-1">
+                    <span>🤝 Successful Barter Swaps:</span>
+                    <strong>{{ impact.successful_barters }} items</strong>
+                </div>
+                <div class="flex flex-between mb-1">
+                    <span>🎁 Community Donations Distributed:</span>
+                    <strong>{{ impact.completed_donations }} items</strong>
+                </div>
+                <div class="flex flex-between mb-1">
+                    <span>🚜 Shared Equipment Rentals:</span>
+                    <strong>{{ impact.equipment_shared }} operations</strong>
+                </div>
+                <div class="flex flex-between mb-1">
+                    <span>♻️ Total Community Items Reused:</span>
+                    <strong style="color: var(--primary-color);">{{ impact.total_items_reused }} products</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="background: var(--bg-card-subtle);">
+        <div class="card-body">
+            <h3>Scientific Calculation Factors</h3>
+            <p class="text-secondary" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                Our calculations follow documented baseline parameters from the Ministry of Environment, Forest and Climate Change (MoEFCC) and EPA WARM lifecycle models:
+            </p>
+            <ul style="padding-left: 1.2rem; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>1 kg Steel/Iron Recycling saves ~1.8 - 2.1 kg CO₂e compared to virgin ore processing.</li>
+                <li>1 kg Aluminium recycling saves up to 8.5 kg CO₂e and 95% electrical energy.</li>
+                <li>Barter & tool sharing eliminates direct consumer manufacturing demand.</li>
+            </ul>
+            <div class="alert alert-info mt-1" style="font-size: 0.8rem; margin-bottom: 0;">
+                ℹ️ {{ impact.disclaimer }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-2">
+    <a href="{{ url_for('scrap.add') }}" class="btn btn-primary">Sell Scrap & Earn Rewards</a>
+    <a href="{{ url_for('donations.index') }}" class="btn btn-secondary">Donate Usable Goods</a>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job Opening - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <div class="mb-1">
+        <a href="{{ url_for('jobs.index') }}">&larr; Back to Job Marketplace</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2>Post Local Work Requirement</h2>
+            <p class="text-secondary mb-2">Find reliable local workers, carpenters, mechanics, or agricultural labor.</p>
+
+            <form method="POST" action="{{ url_for('jobs.post_job') }}">
+                <div class="form-group">
+                    <label class="form-label" for="title">Job Title</label>
+                    <input type="text" id="title" name="title" class="form-control" placeholder="e.g. Need 2 Farm Workers for Wheat Harvesting" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" name="category" class="form-control" required>
+                        <option value="Agricultural Labor">Agricultural Labor</option>
+                        <option value="Tractor Mechanic">Tractor / Vehicle Mechanic</option>
+                        <option value="Electrician">Electrician / Motor Rewinding</option>
+                        <option value="Plumbing">Plumbing / Borewell Work</option>
+                        <option value="Masonry / Construction">Masonry / Construction</option>
+                        <option value="Driver">Driver / Transit</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="wage">Pay / Wage (₹)</label>
+                        <input type="number" step="10" min="50" id="wage" name="wage" class="form-control" placeholder="e.g. 450" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="wage_type">Payment Type</label>
+                        <select id="wage_type" name="wage_type" class="form-control" required>
+                            <option value="day">Per Day</option>
+                            <option value="job">Fixed Total Contract</option>
+                            <option value="hour">Per Hour</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Location / Village / Farm</label>
+                    <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Village Kanwan, Badnawar" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contact_phone">Contact Phone Number</label>
+                    <input type="text" id="contact_phone" name="contact_phone" class="form-control" value="{{ current_user.mobile }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">Detailed Work Requirements</label>
+                    <textarea id="description" name="description" rows="4" class="form-control" placeholder="Detail hours, food arrangement, and required tools..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Job Opening</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

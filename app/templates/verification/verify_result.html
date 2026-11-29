@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction Verification Result - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-body text-center">
+            {% if success %}
+                <div style="font-size: 3.5rem; color: #166534; margin-bottom: 0.5rem;">✓</div>
+                <h2 style="color: #166534;">Verified Official Record</h2>
+                <span class="badge badge-active mb-2">Cryptographically Authentic</span>
+
+                <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: var(--border-radius); text-align: left; margin: 1.5rem 0;">
+                    <div class="flex flex-between mb-1">
+                        <span class="text-secondary">Transaction Type:</span>
+                        <strong>{{ record.transaction_type | capitalize }}</strong>
+                    </div>
+                    <div class="flex flex-between mb-1">
+                        <span class="text-secondary">Reference ID:</span>
+                        <strong>#{{ record.reference_id }}</strong>
+                    </div>
+                    <div class="flex flex-between mb-1">
+                        <span class="text-secondary">Initiator / Seller:</span>
+                        <strong>{{ initiator.name if initiator else 'Rural Hub Member' }}</strong>
+                    </div>
+                    <div class="flex flex-between mb-1">
+                        <span class="text-secondary">Status:</span>
+                        <span class="badge badge-active">{{ record.status | capitalize }}</span>
+                    </div>
+                    <div class="flex flex-between">
+                        <span class="text-secondary">Timestamp:</span>
+                        <span>{{ record.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</span>
+                    </div>
+                </div>
+
+                <p class="text-secondary" style="font-size: 0.85rem;">This transaction has been logged and confirmed on the Rural Hub ledger.</p>
+            {% else %}
+                <div style="font-size: 3.5rem; color: #DC2626; margin-bottom: 0.5rem;">✕</div>
+                <h2 style="color: #DC2626;">Verification Failed</h2>
+                <p class="text-secondary mb-2">{{ message }}</p>
+            {% endif %}
+
+            <div class="mt-2">
+                <a href="{{ url_for('main.index') }}" class="btn btn-primary">Return to Rural Hub Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

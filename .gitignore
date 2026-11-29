@@ -1,0 +1,36 @@
+# Virtual Environments
+venv/
+.venv/
+.venv-1/
+env/
+ENV/
+
+# Python cache & compiled
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+local_dev.db
+instance/
+
+# Environment Secrets (NEVER push to GitHub!)
+.env
+.env.local
+
+# IDEs & Editor folders
+.vscode/
+.idea/
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Static uploads / temp
+*.log

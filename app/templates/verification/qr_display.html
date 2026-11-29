@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction QR Verification - Rural Hub{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card text-center">
+        <div class="card-body">
+            <span class="badge badge-verified mb-1">Official Digital Receipt</span>
+            <h2>Transaction QR Code</h2>
+            <p class="text-secondary">Scan this encrypted QR code with any smartphone or barcode reader to confirm transaction authenticity and status.</p>
+
+            <div style="margin: 2rem auto; padding: 1rem; background: white; display: inline-block; border-radius: var(--border-radius); border: 2px solid var(--border-color); box-shadow: var(--box-shadow);">
+                <img src="{{ qr_img_api }}" alt="Transaction QR" style="width: 240px; height: 240px; display: block;">
+            </div>
+
+            <p style="font-family: monospace; font-size: 0.9rem; color: var(--text-secondary);">
+                Verification Token: <strong>{{ token }}</strong>
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Transaction Type: <strong>{{ tx_type | capitalize }}</strong> | Reference ID: #{{ ref_id }}
+            </p>
+
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; justify-content: center;">
+                <a href="{{ verify_url }}" class="btn btn-secondary btn-sm" target="_blank">Direct Verification Link</a>
+                <a href="{{ url_for('dashboards.index') }}" class="btn btn-outline btn-sm" style="color: var(--primary-dark) !important; border-color: var(--primary-color);">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
