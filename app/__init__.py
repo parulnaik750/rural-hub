@@ -31,6 +31,14 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
     login_manager.init_app(app)
 
+    # Ensure tables exist (helpful for SQLite or initial deploy)
+    with app.app_context():
+        try:
+            from app import models  # noqa: F401
+            db.create_all()
+        except Exception as e:
+            app.logger.warning(f"db.create_all() check: {e}")
+
     # Context processor for translations & notifications
     @app.context_processor
     def inject_helpers():
