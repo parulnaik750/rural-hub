@@ -272,16 +272,18 @@ def assistant_api():
             "- Footer me **Mandi Crop Rates** se Gehu, Chana, Soyabean ke taza mandi bhaav dekhein.\n"
             "- **Weather Forecast** se aane wale dino ki baarish aur mausam ki jankari lein."
         )
-    # 9. General Greeting
-    elif any(k in query for k in ['hello', 'hi', 'namaste', 'hey', 'kya hai', 'help', 'madad']):
+    # 9. General Greeting & Features overview
+    elif any(k in query for k in ['hello', 'hi', 'namaste', 'hey', 'kya hai', 'help', 'madad', 'feature', 'features', 'batao', 'kya kya', 'options', 'kya kar sakte']):
         reply = (
-            "Namaste! 🙏 Main **Rural Hub Assistant** hoon.\n\n"
-            "Aap mujhse pooch sakte hain:\n"
-            "1. 🌾 Kabaad (Scrap) kaise bechein aur bhaav kya hai?\n"
-            "2. 🚜 Tractor ya machine kiraye par kaise lein?\n"
-            "3. 🤝 Barter (adla-badli) kaise karein?\n"
-            "4. 👷 Gaon me kaam/job kaise dhoondhein?\n"
-            "5. 🛠️ Mechanic ya Electrician kaise book karein?"
+            "Namaste! 🙏 **Rural Hub** ek digital gramin manch hai jisme ye mukhya suvidhayein hain:\n\n"
+            "1. 🌾 **Scrap Market:** Kabaad (Loha, Plastic) bechein aur achhe daam paayein.\n"
+            "2. 🚜 **Equipment Rental:** Tractor, harvester, rotavator kiraye par lein ya dein.\n"
+            "3. 🤝 **Barter Exchange:** Bina paise ke anaj, beej aur saaman ki adla-badli karein.\n"
+            "4. 👷 **Local Jobs:** Khet aur gaon me kaam/rojgar dhoondhein ya workers hire karein.\n"
+            "5. 🛠️ **Rural Services:** Mistri, electrician, borewell mechanic book karein.\n"
+            "6. 🎁 **Donations:** Zarooratmand logon ko kapde aur kitabein daan karein.\n"
+            "7. 📊 **Mandi & Weather:** Taza mandi bhaav aur mausam ki jankari paayein.\n\n"
+            "Aap inme se kisi bhi vishay par vistar se pooch sakte hain!"
         )
     # Out of scope guardrail
     else:
