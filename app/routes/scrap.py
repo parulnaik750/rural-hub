@@ -195,6 +195,22 @@ def schedule_pickup(item_id):
     flash('Pickup scheduled successfully!', 'success')
     return redirect(url_for('scrap.details', item_id=item.id))
 
+@scrap.route('/<int:item_id>/delete', methods=['POST'])
+@login_required
+def delete_item(item_id):
+    item = ScrapItem.query.get_or_404(item_id)
+    if item.user_id != current_user.id and current_user.role != 'admin':
+        abort(403)
+        
+    # Delete related pickup requests and bids
+    PickupRequest.query.filter_by(scrap_item_id=item.id).delete()
+    Bid.query.filter_by(item_id=item.id).delete()
+    
+    db.session.delete(item)
+    db.session.commit()
+    flash('Scrap item deleted successfully.', 'success')
+    return redirect(request.referrer or url_for('scrap.index'))
+
 @scrap.route('/pickup/<int:pickup_id>/update-status', methods=['POST'])
 @login_required
 def update_pickup_status(pickup_id):

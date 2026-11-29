@@ -72,26 +72,15 @@
             {% endif %}
 
             <!-- Owner actions -->
-            {% if current_user.id == item.user_id and item.status == 'active' %}
+            {% if current_user.id == item.user_id %}
                 <div class="card mb-2">
                     <div class="card-body">
                         <h3>Manage Listing</h3>
-                        <form method="POST" action="{{ url_for('scrap.close_listing', item_id=item.id) }}" onsubmit="return confirm('Are you sure you want to close this listing?');">
-                            {% if highest_bid %}
-                                <div class="form-group">
-                                    <label class="form-label">Select Winning Bid</label>
-                                    <select name="accepted_bid_id" class="form-control">
-                                        <option value="">Do not accept any bid (Just close)</option>
-                                        {% for bid in bids %}
-                                            <option value="{{ bid.id }}" {% if loop.first %}selected{% endif %}>
-                                                ₹{{ bid.bid_amount }} (Dealer: {{ bid.bidder.name }})
-                                            </option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                            {% endif %}
-                            <button type="submit" class="btn btn-danger" style="width: 100%; background-color: var(--danger); color: white;">Close Listing</button>
-                        </form>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <form method="POST" action="{{ url_for('scrap.delete_item', item_id=item.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this scrap item?');" style="margin: 0;">
+                                <button type="submit" class="btn btn-danger" style="background-color: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Delete Listing</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             {% endif %}
