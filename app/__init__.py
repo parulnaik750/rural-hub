@@ -17,7 +17,13 @@ login_manager.login_message_category = 'info'
 login_manager.login_message = 'Please log in to access this page.'
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    # Set instance_path to writable /tmp on serverless environments like Vercel/AWS Lambda
+    instance_path = '/tmp/instance' if os.environ.get('VERCEL') or os.environ.get('AWS_EXECUTION_ENV') else None
+    if instance_path:
+        os.makedirs(instance_path, exist_ok=True)
+        app = Flask(__name__, instance_path=instance_path)
+    else:
+        app = Flask(__name__)
     app.config.from_object(config_class)
 
     # Initialize extensions
