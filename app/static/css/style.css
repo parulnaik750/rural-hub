@@ -314,12 +314,27 @@ main {
 }
 .btn-outline {
   background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  color: #FFFFFF !important;
+  border: 1.5px solid var(--primary-color);
+  color: var(--primary-color) !important;
 }
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: #FFFFFF;
+  background: var(--primary-color);
+  color: #FFFFFF !important;
+  border-color: var(--primary-color);
+}
+.btn-delete {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-delete:hover {
+  background: #DC2626 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
 }
 .btn-logout {
   background: rgba(239, 68, 68, 0.15);
