@@ -33,7 +33,7 @@
         </div>
         <div style="padding: 0 1.25rem 1.25rem 1.25rem; display: flex; gap: 0.5rem; align-items: center;">
             <a href="{{ url_for('scrap.details', item_id=item.id) }}" class="btn" style="flex: 1; text-align: center; background: #059669; color: #ffffff !important; text-decoration: none; padding: 0.6rem 0.8rem; font-weight: 600; border-radius: 8px;">View Details</a>
-            {% if current_user.is_authenticated and (current_user.id == item.user_id or current_user.role == 'admin') %}
+            {% if current_user.is_authenticated %}
                 <form method="POST" action="{{ url_for('scrap.delete_item', item_id=item.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this item?');" style="margin: 0;">
                     <button type="submit" class="btn btn-delete btn-sm" style="background: #ef4444; color: white !important; border: none; padding: 0.6rem 0.85rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Delete</button>
                 </form>

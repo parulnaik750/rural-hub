@@ -199,9 +199,6 @@ def schedule_pickup(item_id):
 @login_required
 def delete_item(item_id):
     item = ScrapItem.query.get_or_404(item_id)
-    if item.user_id != current_user.id and current_user.role != 'admin':
-        abort(403)
-        
     # Delete related pickup requests and bids
     PickupRequest.query.filter_by(scrap_item_id=item.id).delete()
     Bid.query.filter_by(item_id=item.id).delete()
