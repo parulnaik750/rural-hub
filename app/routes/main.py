@@ -197,3 +197,97 @@ def voice_search_api():
         'category_match': category_match,
         'redirect_url': redirect_url
     })
+
+# ==================== RURAL HUB AI ASSISTANT API ====================
+@main.route('/api/assistant', methods=['POST'])
+def assistant_api():
+    """
+    Dedicated Rural Hub AI Assistant that only answers questions about Rural Hub features.
+    """
+    data = request.get_json() or {}
+    message = (data.get('message') or '').strip()
+    if not message:
+        return jsonify({'reply': 'Namaste! Main Rural Hub Assistant hoon. Aap platform ke kisi bhi feature ke bare me pooch sakte hain.'})
+
+    query = message.lower()
+    
+    # 1. Scrap Market & Selling Scrap
+    if any(k in query for k in ['scrap', 'kabad', 'loha', 'plastic', 'sell', 'bech', 'bhaav', 'rate', 'price', 'estimate']):
+        reply = (
+            "**🌾 Scrap Marketplace:**\n"
+            "- Aap apne ghar ya khet ka kabaad jaise Loha, Plastic, Paper list kar sakte hain.\n"
+            "- Dealers uspar direct online Bidding (boli) lagate hain.\n"
+            "- AI Price Estimator se aap market rate aur bachat ka pata laga sakte hain.\n"
+            "👉 Menu me **Scrap Market** par click karein ya **+ List Scrap Item** karein."
+        )
+    # 2. Equipment Rental
+    elif any(k in query for k in ['tractor', 'equipment', 'machine', 'harvester', 'rotavator', 'rent', 'kiraya', 'kheti']):
+        reply = (
+            "**🚜 Farm Equipment Sharing:**\n"
+            "- Tractor, rotavator, thresher, harvester jaise agricultural machinery kiraye par le sakte hain ya apni machine kiraye par de sakte hain.\n"
+            "- Hourly ya daily rate par booking hoti hai.\n"
+            "👉 Menu me **Equipment Rental** section dekhein."
+        )
+    # 3. Barter Exchange
+    elif any(k in query for k in ['barter', 'exchange', 'adla', 'badli', 'badle', 'cashless', 'bina paise']):
+        reply = (
+            "**🤝 Cashless Barter System:**\n"
+            "- Bina paise ke anaj, beej, khet ke aukaar ya domestic cheezon ki aapas me adla-badli kar sakte hain.\n"
+            "- AI aapke item ke hisab se matching exchanges suggest karta hai.\n"
+            "👉 Menu me **Barter** tab par visit karein."
+        )
+    # 4. Local Jobs / Workers
+    elif any(k in query for k in ['job', 'kaam', 'rojgar', 'mazdoor', 'worker', 'hire', 'vacancy']):
+        reply = (
+            "**👷 Local Jobs & Workers:**\n"
+            "- Fasal katai, mistri, driver, carpenter ya khet me kaam ke liye workers dhoondh sakte hain.\n"
+            "- Gramin yuva aur mazdoor apne liye rojgar/jobs apply kar sakte hain.\n"
+            "👉 Top bar me **Local Jobs** par click karein."
+        )
+    # 5. Services (Electrician, Plumber, Mechanic)
+    elif any(k in query for k in ['service', 'mistri', 'electrician', 'plumber', 'mechanic', 'motor', 'pump', 'repair']):
+        reply = (
+            "**🛠️ Rural Services:**\n"
+            "- Borewell motor repair, tractor mechanics, plumbing, aur solar panel servicing ke liye local skilled professionals ko book karein.\n"
+            "👉 Menu me **Services** tab par jayein."
+        )
+    # 6. Donations
+    elif any(k in query for k in ['donation', 'daan', 'kapda', 'kitab', 'book', 'clothes', 'free']):
+        reply = (
+            "**🎁 Rural Donations:**\n"
+            "- Bachho ki kitabein, purane kapde, ya useful saaman zarooratmand gramin parivaron ko daan karein ya claim karein.\n"
+            "👉 Menu me **Donations** par jayein."
+        )
+    # 7. Reward Points / Verification
+    elif any(k in query for k in ['reward', 'points', 'coins', 'qr', 'verify', 'verification', 'score']):
+        reply = (
+            "**⭐ Reward Points & QR Verification:**\n"
+            "- Scrap bechne, recycle karne aur barter complete karne par Reward Points milte hain.\n"
+            "- Safe transaction ke liye QR code verification system diya gaya hai."
+        )
+    # 8. Mandi Rates & Weather
+    elif any(k in query for k in ['mandi', 'fasal', 'weather', 'mausam', 'baarish', 'rain', 'temperature']):
+        reply = (
+            "**🌾 Mandi Rates & Weather:**\n"
+            "- Footer me **Mandi Crop Rates** se Gehu, Chana, Soyabean ke taza mandi bhaav dekhein.\n"
+            "- **Weather Forecast** se aane wale dino ki baarish aur mausam ki jankari lein."
+        )
+    # 9. General Greeting
+    elif any(k in query for k in ['hello', 'hi', 'namaste', 'hey', 'kya hai', 'help', 'madad']):
+        reply = (
+            "Namaste! 🙏 Main **Rural Hub Assistant** hoon.\n\n"
+            "Aap mujhse pooch sakte hain:\n"
+            "1. 🌾 Kabaad (Scrap) kaise bechein aur bhaav kya hai?\n"
+            "2. 🚜 Tractor ya machine kiraye par kaise lein?\n"
+            "3. 🤝 Barter (adla-badli) kaise karein?\n"
+            "4. 👷 Gaon me kaam/job kaise dhoondhein?\n"
+            "5. 🛠️ Mechanic ya Electrician kaise book karein?"
+        )
+    # Out of scope guardrail
+    else:
+        reply = (
+            "Kshama karein, main sirf **Rural Hub Platform** (Scrap, Tractor Rental, Barter, Local Jobs, Services aur Mandi) ke baare me jankari de sakta hoon.\n\n"
+            "Aap mujhse Rural Hub ke kisi bhi feature ke baare me pooch sakte hain! 🙏"
+        )
+
+    return jsonify({'reply': reply})

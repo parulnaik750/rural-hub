@@ -135,6 +135,121 @@
     <!-- Leaflet JS for Maps -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- Floating AI Assistant Widget -->
+    <div id="aiAssistantWidget" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999; font-family: inherit;">
+        <!-- Chat Bubble Button -->
+        <button id="aiChatToggleBtn" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; border: none; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 8px 24px rgba(5, 150, 105, 0.4); cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; transition: transform 0.2s;">
+            <span style="font-size: 18px;">🤖</span> <span>Rural Hub AI</span>
+        </button>
+
+        <!-- Chat Popup Window -->
+        <div id="aiChatBox" style="display: none; width: 340px; height: 440px; background: #ffffff; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.2); border: 1px solid #E2E8F0; flex-direction: column; overflow: hidden; margin-bottom: 12px;">
+            <!-- Header -->
+            <div style="background: linear-gradient(135deg, #064E3B 0%, #059669 100%); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 20px;">🤖</span>
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px;">Rural Hub Assistant</div>
+                        <div style="font-size: 11px; opacity: 0.85;">Answers only about Rural Hub</div>
+                    </div>
+                </div>
+                <button id="aiChatCloseBtn" style="background: transparent; border: none; color: white; font-size: 18px; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="aiChatMessages" style="flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.5; background: #F8FAFC;">
+                <div style="background: #E2E8F0; color: #1E293B; padding: 10px 12px; border-radius: 12px; border-top-left-radius: 2px; max-width: 85%;">
+                    Namaste! 🙏 Main <strong>Rural Hub Assistant</strong> hoon. Main is software ke features (Scrap, Tractor, Barter, Jobs, Mandi) me aapki madad kar sakta hoon.
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div style="padding: 10px; border-top: 1px solid #E2E8F0; background: #ffffff; display: flex; gap: 6px;">
+                <input type="text" id="aiChatInput" placeholder="Poochhein (e.g. scrap kaise bechein?)..." style="flex: 1; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 20px; font-size: 13px; outline: none;">
+                <button id="aiChatSendBtn" style="background: #059669; color: white; border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold;">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const toggleBtn = document.getElementById('aiChatToggleBtn');
+        const chatBox = document.getElementById('aiChatBox');
+        const closeBtn = document.getElementById('aiChatCloseBtn');
+        const sendBtn = document.getElementById('aiChatSendBtn');
+        const input = document.getElementById('aiChatInput');
+        const messages = document.getElementById('aiChatMessages');
+
+        toggleBtn.addEventListener('click', function() {
+            const isHidden = chatBox.style.display === 'none';
+            chatBox.style.display = isHidden ? 'flex' : 'none';
+            if (isHidden) input.focus();
+        });
+
+        closeBtn.addEventListener('click', function() {
+            chatBox.style.display = 'none';
+        });
+
+        function appendMessage(text, isUser) {
+            const msg = document.createElement('div');
+            msg.style.padding = '8px 12px';
+            msg.style.borderRadius = '12px';
+            msg.style.maxWidth = '85%';
+            msg.style.whiteSpace = 'pre-line';
+            if (isUser) {
+                msg.style.background = '#059669';
+                msg.style.color = '#ffffff';
+                msg.style.alignSelf = 'flex-end';
+                msg.style.borderTopRightRadius = '2px';
+                msg.innerText = text;
+            } else {
+                msg.style.background = '#E2E8F0';
+                msg.style.color = '#1E293B';
+                msg.style.alignSelf = 'flex-start';
+                msg.style.borderTopLeftRadius = '2px';
+                msg.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            }
+            messages.appendChild(msg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+            appendMessage(text, true);
+            input.value = '';
+
+            const loading = document.createElement('div');
+            loading.style.background = '#E2E8F0';
+            loading.style.padding = '6px 12px';
+            loading.style.borderRadius = '12px';
+            loading.style.alignSelf = 'flex-start';
+            loading.innerText = 'Soch raha hoon... ⏳';
+            messages.appendChild(loading);
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                const res = await fetch('/api/assistant', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await res.json();
+                messages.removeChild(loading);
+                appendMessage(data.reply || 'Kshama karein, koi uttar nahi mila.', false);
+            } catch(e) {
+                messages.removeChild(loading);
+                appendMessage('Server se connect nahi ho paya. Kripya punah prayas karein.', false);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>
